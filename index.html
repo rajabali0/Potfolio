@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr.Rapid | Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vanta-globe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .dark .vanta-globe {
+            opacity: 0.7;
+        }
+        .theme-toggle {
+            transition: all 0.3s ease;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-300">
+    <div id="vanta-globe" class="vanta-globe"></div>
+    
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="text-2xl font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
+                MR.RAPID
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-primary-500 transition">About</a>
+                <a href="#projects" class="hover:text-primary-500 transition">Projects</a>
+                <a href="#skills" class="hover:text-primary-500 transition">Skills</a>
+                <a href="#contact" class="hover:text-primary-500 transition">Contact</a>
+                
+<a href="Login.html" class="px-4 py-2 border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white rounded-lg transition">
+                        Login</a></nav>
+
+            </nav>
+            <button id="theme-toggle" class="theme-toggle p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                <i data-feather="moon" class="hidden dark:block"></i>
+                <i data-feather="sun" class="dark:hidden"></i>
+            </button>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                <i data-feather="menu"></i>
+            </button>
+        </header>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 rounded-lg shadow-lg p-4 mb-8">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" class="hover:text-primary-500 transition">About</a>
+                <a href="#projects" class="hover:text-primary-500 transition">Projects</a>
+                <a href="#skills" class="hover:text-primary-500 transition">Skills</a>
+                <a href="#contact" class="hover:text-primary-500 transition">Contact</a>
+                <a href="Login.html" class="hover:text-primary-500 transition">Login</a>
+            </div>
+        </div>
+</head>
+
+        <!-- Hero Section -->
+        <section class="flex flex-col md:flex-row items-center justify-between mb-24">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm <span class="text-primary-500">RAJAB ALI</span></h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-6">UI/UX Designer & Frontend Developer</h2>
+                <p class="text-lg mb-8 text-gray-600 dark:text-gray-300">
+                    Crafting digital experiences that blend aesthetics with functionality. 
+                    I design and build interfaces that users love.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition shadow-lg">
+                        Contact Me
+                    </a>
+                    <a href="#projects" class="px-6 py-3 border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white rounded-lg transition">
+                        View Work
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary-500 shadow-xl">
+                        <img src="about-1.png" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-primary-500 text-white px-4 py-2 rounded-lg shadow-lg">
+                        <span class="font-bold">5+ Years</span> Experience
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="mb-24">
+            <h2 class="text-3xl font-bold mb-8 text-center">About <span class="text-primary-500">Me</span></h2>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 card-hover">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
+                        <img src="work-8.jpg" alt="About" class="rounded-lg w-full max-w-xs">
+                    </div>
+                    <div class="md:w-2/3 md:pl-8">
+                        <h3 class="text-2xl font-semibold mb-4">I Design Digital Experiences</h3>
+                        <p class="mb-4 text-gray-600 dark:text-gray-300">
+                            With over 5 years in the industry, I've helped startups and enterprises create compelling digital products. 
+                            My approach combines user-centered design with cutting-edge development.
+                        </p>
+                        <p class="mb-6 text-gray-600 dark:text-gray-300">
+                            When I'm not coding or designing, you can find me exploring new coffee shops, hiking, or photographing urban landscapes.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold">Name:</h4>
+                                <p class="text-gray-600 dark:text-gray-300">RAJAB ALI</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email:</h4>
+                                <p class="text-gray-600 dark:text-gray-300">rajab841301@gmail.com</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">From:</h4>
+                                <p class="text-gray-600 dark:text-gray-300">Chapra, Bihar</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Freelance:</h4>
+                                <p class="text-primary-500">Available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-24">
+            <h2 class="text-3xl font-bold mb-8 text-center">My <span class="text-primary-500">Projects</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                   <a href="secure_password_manager_single_file.html"> <img src="hack image1.gif" alt="Project 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Cyber Security Tools</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Secure Password Manager: Develop a password manager that uses strong encryption, such as AES, to store credentials securely.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">MongoDB</span>
+                        </div>
+                        <a href="secure_password_manager_single_file.html" class="text-primary-500 hover:text-primary-600 font-medium flex items-center">
+                            View Project <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                   <a href="https://project-product-inventory-crm-158.magicpatterns.app"> <img src="crm.png" alt="Project 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Financial Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Real-time data visualization for personal finance management.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">D3.js</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Firebase</span>
+                        </div>
+                        <a href="https://project-product-inventory-crm-158.magicpatterns.app" class="text-primary-500 hover:text-primary-600 font-medium flex items-center">
+                            View Project <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!DOCTYPE html>
+
+
+
+
+
+                <!-- Project 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <img src="elearning.gif" alt="Project 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Learning Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Interactive courses with progress tracking and community features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Next.js</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Tailwind</span>
+                            <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm">Stripe</span>
+                        </div>
+                        <a href="#" class="text-primary-500 hover:text-primary-600 font-medium flex items-center">
+                            View Project <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <html>
+<head>
+<style>
+.button {
+  background-color: #00BFFF;
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 20px;
+  margin: 4px 2px;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  transition-duration: 0.4s;
+}
+.button1:hover {box-shadow: 0 8px 16px 0 rgba(0,0,0,0.6);}
+</style>
+</head>
+<body>
+<a href="#"><button class="button button1">View All Project</button></a></body>
+
+</body>
+</html><br><br><br><br>
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-24">
+            <h2 class="text-3xl font-bold mb-8 text-center">My <span class="text-primary-500">Skills</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Skill 1 -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                        <i data-feather="code" class="text-primary-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Frontend Dev</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">React, Vue, HTML5, CSS3</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                        <i data-feather="pen-tool" class="text-primary-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">UI/UX Design</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Figma, Adobe XD, Prototyping</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                        <i data-feather="database" class="text-primary-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Backend Dev</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Node.js, Express, MongoDB</p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                        <i data-feather="smartphone" class="text-primary-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Mobile Dev</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">React Native, Flutter</p>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center">
+                        <i data-feather="bar-chart-2" class="text-primary-500 w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Data Viz</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">D3.js, Chart.js, Tableau</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-24">
+            <h2 class="text-3xl font-bold mb-8 text-center">Get In <span class="text-primary-500">Touch</span></h2>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 card-hover">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl font-semibold mb-4">Contact Information</h3>
+                        <p class="mb-6 text-gray-600 dark:text-gray-300">
+                            Have a project in mind or want to discuss potential opportunities? 
+                            Feel free to reach out!
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                    <i data-feather="mail" class="text-primary-500 w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Email</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">rajab841301@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                    <i data-feather="map-pin" class="text-primary-500 w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Location</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">Chapra, Bihar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                    <i data-feather="phone" class="text-primary-500 w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Phone</h4>
+                                    <p class="text-gray-600 dark:text-gray-300">+91-8651 3056 63</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 mt-6">
+                            <a href="#" class="bg-gray-200 dark:bg-gray-700 p-3 rounded-full hover:bg-primary-500 hover:text-white transition">
+                                <i data-feather="twitter"></i>
+                            </a>
+                            <a href="#" class="bg-gray-200 dark:bg-gray-700 p-3 rounded-full hover:bg-primary-500 hover:text-white transition">
+                                <i data-feather="linkedin"></i>
+                            </a>
+                            <a href="#" class="bg-gray-200 dark:bg-gray-700 p-3 rounded-full hover:bg-primary-500 hover:text-white transition">
+                                <i data-feather="github"></i>
+                            </a>
+                            <a href="#" class="bg-gray-200 dark:bg-gray-700 p-3 rounded-full hover:bg-primary-500 hover:text-white transition">
+                                <i data-feather="dribbble"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="block mb-2 font-medium">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-transparent">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block mb-2 font-medium">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-transparent">
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="block mb-2 font-medium">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block mb-2 font-medium">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 bg-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition shadow-lg">
+                                Send Message <i data-feather="send" class="inline ml-2 w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-12 pb-6 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent mb-4 md:mb-0">
+                    MR.RAPID
+                </div>
+                <div class="text-gray-600 dark:text-gray-300 text-center md:text-right">
+                    <p>© 2025 Mr.Rapid. All rights reserved.</p>
+                    <p class="text-sm mt-1">Made with <i data-feather="heart" class="inline w-4 h-4 text-red-500"></i> and RIT</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Vanta.js globe
+        VANTA.GLOBE({
+            el: "#vanta-globe",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3b82f6,
+            backgroundColor: 0x111827,
+            size: 0.8
+        });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            
+            // Update Vanta.js colors based on theme
+            if (html.classList.contains('dark')) {
+                VANTA.GLOBE({
+                    el: "#vanta-globe",
+                    color: 0x8b5cf6,
+                    backgroundColor: 0x111827
+                });
+            } else {
+                VANTA.GLOBE({
+                    el: "#vanta-globe",
+                    color: 0x0ea5e9,
+                    backgroundColor: 0xf9fafb
+                });
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                feather.replace();
+            } else {
+                icon.setAttribute('data-feather', 'x');
+                feather.replace();
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.setAttribute('data-feather', 'menu');
+                feather.replace();
+            });
+        });
+
+        // Initialize feather icons
+        feather.replace();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
